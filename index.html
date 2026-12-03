@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Glamour Beauty : découvrez notre sélection de produits de beauté et de soins.">
 
     <title>Glamour Beauty | L'élégance au naturel</title>
 
@@ -12,38 +15,41 @@
 
 <body>
 
-    <!-- BARRE DE NAVIGATION -->
-    <header>
+    <!-- EN-TÊTE ET NAVIGATION -->
+    <header class="site-header">
         <nav class="navbar">
 
-            <div class="logo">
+            <a href="#accueil" class="logo">
                 GLAMOUR <span>BEAUTY</span>
-            </div>
+            </a>
 
-            <ul class="nav-links">
+            <button class="menu-toggle" id="menu-toggle"
+                    aria-label="Ouvrir le menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#accueil">Accueil</a></li>
                 <li><a href="#apropos">À propos</a></li>
                 <li><a href="#produits">Nos produits</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
-            <a href="#produits" class="nav-button">
-                Découvrir
-            </a>
+            <button class="cart-button" id="open-cart">
+                Panier <span id="cart-count">0</span>
+            </button>
 
         </nav>
     </header>
 
-    <!-- SECTION PRINCIPALE -->
     <main>
 
+        <!-- ACCUEIL -->
         <section class="hero" id="accueil">
 
             <div class="hero-content">
 
-                <p class="hero-subtitle">
-                    RÉVÉLEZ VOTRE BEAUTÉ NATURELLE
-                </p>
+                <p class="hero-subtitle">RÉVÉLEZ VOTRE BEAUTÉ NATURELLE</p>
 
                 <h1>
                     La beauté est un art,
@@ -56,22 +62,149 @@
                     votre beauté au quotidien.
                 </p>
 
-                <a href="#produits" class="hero-button">
+                <a href="#produits" class="primary-button">
                     Découvrir notre collection →
                 </a>
 
             </div>
 
             <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=1000"
-                     alt="Produits de beauté et soins cosmétiques">
+                <img
+                    src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=1000"
+                    alt="Produits de beauté et soins cosmétiques">
             </div>
+
+        </section>
+
+        <!-- À PROPOS -->
+        <section class="about section" id="apropos">
+
+            <div class="section-heading">
+                <p class="eyebrow">NOTRE UNIVERS</p>
+                <h2>La beauté, avec élégance et simplicité.</h2>
+            </div>
+
+            <p class="about-description">
+                Chez Glamour Beauty, nous croyons que chaque personne
+                mérite de prendre soin de soi. Notre univers met à
+                l'honneur la beauté, le bien-être et les petits gestes
+                qui font la différence au quotidien.
+            </p>
+
+        </section>
+
+        <!-- PRODUITS -->
+        <section class="products section" id="produits">
+
+            <div class="section-heading">
+                <p class="eyebrow">NOTRE SÉLECTION</p>
+                <h2>Nos produits incontournables</h2>
+                <p>Découvrez nos essentiels beauté.</p>
+            </div>
+
+            <!-- RECHERCHE ET FILTRES -->
+            <div class="product-tools">
+
+                <input
+                    type="search"
+                    id="product-search"
+                    placeholder="Rechercher un produit..."
+                    aria-label="Rechercher un produit">
+
+                <select id="category-filter" aria-label="Filtrer par catégorie">
+                    <option value="all">Toutes les catégories</option>
+                    <option value="soins">Soins</option>
+                    <option value="maquillage">Maquillage</option>
+                    <option value="parfums">Parfums</option>
+                </select>
+
+            </div>
+
+            <div class="products-container" id="products-container">
+                <!-- Les produits seront ajoutés par JavaScript -->
+            </div>
+
+            <p class="empty-message" id="no-products" hidden>
+                Aucun produit ne correspond à votre recherche.
+            </p>
+
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact section" id="contact">
+
+            <div class="section-heading">
+                <p class="eyebrow">RESTONS EN CONTACT</p>
+                <h2>Une question ? Écrivez-nous.</h2>
+            </div>
+
+            <form id="contact-form" class="contact-form">
+
+                <label for="customer-name">Votre nom</label>
+                <input type="text" id="customer-name"
+                       placeholder="Votre nom" required>
+
+                <label for="customer-email">Votre adresse e-mail</label>
+                <input type="email" id="customer-email"
+                       placeholder="exemple@email.com" required>
+
+                <label for="customer-message">Votre message</label>
+                <textarea id="customer-message"
+                          placeholder="Écrivez votre message..."
+                          rows="5" required></textarea>
+
+                <button type="submit" class="primary-button">
+                    Envoyer le message
+                </button>
+
+                <p id="contact-feedback" role="status"></p>
+
+            </form>
 
         </section>
 
     </main>
 
-    <script src="script.js"></script>
+    <!-- PANIER LATÉRAL -->
+    <div class="cart-overlay" id="cart-overlay" hidden></div>
+
+    <aside class="cart-panel" id="cart-panel"
+           aria-label="Votre panier" aria-hidden="true">
+
+        <div class="cart-header">
+            <h2>Votre panier</h2>
+            <button id="close-cart" class="close-button"
+                    aria-label="Fermer le panier">×</button>
+        </div>
+
+        <div id="cart-items" class="cart-items">
+            <p>Votre panier est vide.</p>
+        </div>
+
+        <div class="cart-footer">
+            <p>Total : <strong id="cart-total">0,00 $</strong></p>
+
+            <button id="checkout-button" class="primary-button">
+                Finaliser ma commande
+            </button>
+
+            <p class="cart-note">
+                Démonstration : aucun paiement réel n'est effectué.
+            </p>
+        </div>
+
+    </aside>
+
+    <!-- PIED DE PAGE -->
+    <footer class="footer">
+        <a href="#accueil" class="logo">
+            GLAMOUR <span>BEAUTY</span>
+        </a>
+
+        <p>© 2026 Glamour Beauty. Tous droits réservés.</p>
+    </footer>
+
+    <script src="scripts.js"></script>
 
 </body>
 </html>
