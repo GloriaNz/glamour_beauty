@@ -1,0 +1,152 @@
+/* PARAMÈTRES GÉNÉRAUX */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f1e9;
+    color: #3d302b;
+}
+
+/* BARRE DE NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #bd8b75;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #3d302b;
+}
+
+/* SECTION PRINCIPALE */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 70px 7%;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 180px 180px 10px 10px;
+}
+
+
+/* TYPOGRAPHIE ET NAVIGATION */
+
+.nav-links a {
+    text-decoration: none;
+    color: #49372f;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #bd8b75;
+}
+
+.nav-button {
+    text-decoration: none;
+    background-color: #bd8b75;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.nav-button:hover {
+    background-color: #49372f;
+    transform: translateY(-3px);
+}
+
+/* CONTENU HERO */
+
+.hero-subtitle {
+    color: #bd8b75;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-family: Georgia, serif;
+    font-size: 52px;
+    line-height: 1.2;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: #bd8b75;
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #77665d;
+    margin-bottom: 30px;
+}
+
+/* BOUTON PRINCIPAL */
+
+.hero-button {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #49372f;
+    color: white;
+    padding: 16px 28px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: #bd8b75;
+    transform: translateY(-4px);
+}
+
+/* IMAGE */
+
+.hero-image img {
+    width: 100%;
+    height: 570px;
+    object-fit: cover;
+    border-radius: 180px 180px 10px 10px;
+    transition: transform 0.5s ease;
+}
+
+.hero-image img:hover {
+    transform: scale(1.02);
+}
